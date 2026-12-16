@@ -1,0 +1,418 @@
+
+/* 1. Configuración general */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5faf3;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+/* 2. Contenedor principal */
+
+.contenedor {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 3. Encabezado */
+
+.encabezado {
+  background-color: #3a8b0c;
+  color: white;
+  padding: 35px 0;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.encabezado p {
+  margin-bottom: 0;
+  color: #d0bcd1;
+}
+
+/* 4. Secciones */
+
+main {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.resumen {
+  margin-bottom: 30px;
+}
+
+/* 5. Tarjetas financieras */
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tarjeta {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: #475569;
+}
+
+.tarjeta p {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.saldo p {
+  color: #2563eb;
+}
+
+.ingresos p {
+  color: #059669;
+}
+
+.gastos p {
+  color: #dc2626;
+}
+
+/* 6. Paneles */
+
+.panel {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* 7. Formulario */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  background-color: white;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #168b73;
+  outline-offset: 1px;
+}
+
+button {
+  background-color: #0b096d;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #4a0769;
+}
+
+/* 8. Lista de movimientos */
+
+.movimientos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.movimientos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.movimientos li:last-child {
+  border-bottom: none;
+}
+
+.valor-ingreso {
+  color: #059669;
+}
+
+.valor-gasto {
+  color: #dc2626;
+}
+
+/* 9. Pie de página */
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+}
+
+/* 10. Adaptación a celulares */
+
+@media (max-width: 600px) {
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .encabezado h1 {
+    font-size: 24px;
+  }
+
+  .tarjeta p {
+    font-size: 24px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+/* Botón para eliminar movimientos */
+
+.boton-eliminar {
+  background-color: #dc2626;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 0;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.boton-eliminar:hover {
+  background-color: #991b1b;
+}
+
+/* Mejorar distribución de movimientos */
+
+.movimientos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.movimientos li span {
+  flex: 1;
+  min-width: 100px;
+  overflow-wrap: anywhere;
+}
+
+/* CLASE 7 - NUEVOS ESTILOS */
+
+/* Filtros */
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.filtros label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Información de cada movimiento */
+.detalle-movimiento {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.detalle-movimiento small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acciones button {
+  margin-top: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.boton-editar {
+  background-color: #2563eb;
+}
+
+.boton-editar:hover {
+  background-color: #1d4ed8;
+}
+
+.boton-eliminar {
+  background-color: #dc2626;
+}
+
+.boton-eliminar:hover {
+  background-color: #991b1b;
+}
+
+.boton-cancelar {
+  background-color: #64748b;
+}
+
+.boton-cancelar:hover {
+  background-color: #475569;
+}
+
+.boton-cancelar[hidden] {
+  display: none;
+}
+
+/* Estadísticas */
+.fila-estadistica {
+  margin-bottom: 20px;
+}
+
+.encabezado-estadistica {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.barra-fondo {
+  width: 100%;
+  height: 15px;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.barra-progreso {
+  height: 100%;
+  background-color: #168b73;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Diseño adaptable */
+@media (max-width: 600px) {
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .movimientos li {
+    flex-wrap: wrap;
+  }
+
+  .acciones {
+    width: 100%;
+  }
+
+  .acciones button {
+    flex: 1;
+  }
+}
+
+/* CLASE 8 - NUEVOS ESTILOS */
+
+#texto-presupuesto {
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+#barra-presupuesto {
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+#exportar-csv {
+  background-color: #2563eb;
+  width: 100%;
+  margin-top: 20px;
+}
+
+#exportar-csv:hover {
+  background-color: #1d4ed8;
+}
+
+#busqueda {
+  background-color: #ffffff;
+}
+
+.filtros {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+}
+
+.detalle-movimiento {
+  min-width: 140px;
+}
+
+/* Respeta el atributo hidden de HTML */
+.boton-cancelar[hidden] {
+  display: none;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 700px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .movimientos li {
+    flex-wrap: wrap;
+  }
+
+  .acciones {
+    width: 100%;
+  }
+
+  .acciones button {
+    flex: 1;
+  }
+}

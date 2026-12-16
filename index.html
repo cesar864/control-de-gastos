@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Mi Control de Gastos 4.0</title>
+
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>💰 Mi Control de Gastos</h1>
+      <p>Administra tus finanzas personales</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Seleccionar el período -->
+    <section class="panel">
+      <h2>Consultar período</h2>
+
+      <label for="mes-consulta">Mes y año</label>
+      <input type="month" id="mes-consulta">
+    </section>
+
+    <!-- Resumen -->
+    <section class="resumen">
+      <h2>Resumen financiero del mes</h2>
+
+      <div class="tarjetas">
+        <article class="tarjeta saldo">
+          <h3>Saldo mensual</h3>
+          <p id="saldo">$0</p>
+        </article>
+
+        <article class="tarjeta ingresos">
+          <h3>Ingresos</h3>
+          <p id="ingresos">$0</p>
+        </article>
+
+        <article class="tarjeta gastos">
+          <h3>Gastos</h3>
+          <p id="gastos">$0</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Presupuesto -->
+    <section class="panel">
+      <h2>Presupuesto mensual</h2>
+
+      <form id="formulario-presupuesto">
+        <label for="presupuesto">
+          Límite de gastos del mes (COP)
+        </label>
+
+        <input
+          type="number"
+          id="presupuesto"
+          min="0.01"
+          step="0.01"
+          placeholder="Ej: 2000000"
+          required
+        >
+
+        <button type="submit">
+          Guardar presupuesto
+        </button>
+      </form>
+
+      <p id="texto-presupuesto"></p>
+
+      <div class="barra-fondo">
+        <div
+          class="barra-progreso"
+          id="barra-presupuesto"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Registrar y editar -->
+    <section class="panel">
+      <h2 id="titulo-formulario">
+        Registrar movimiento
+      </h2>
+
+      <form id="formulario">
+
+        <label for="descripcion">
+          Descripción
+        </label>
+        <input
+          type="text"
+          id="descripcion"
+          maxlength="100"
+          placeholder="Ej: Compra de mercado"
+          required
+        >
+
+        <label for="cantidad">
+          Cantidad (COP)
+        </label>
+        <input
+          type="number"
+          id="cantidad"
+          min="0.01"
+          step="0.01"
+          placeholder="Ej: 50000"
+          required
+        >
+
+        <label for="fecha">
+          Fecha del movimiento
+        </label>
+        <input
+          type="date"
+          id="fecha"
+          required
+        >
+
+        <label for="tipo">
+          Tipo de movimiento
+        </label>
+        <select id="tipo">
+          <option value="gasto">Gasto</option>
+          <option value="ingreso">Ingreso</option>
+        </select>
+
+        <label for="categoria">
+          Categoría
+        </label>
+        <select id="categoria">
+          <option value="alimentacion">Alimentación</option>
+          <option value="transporte">Transporte</option>
+          <option value="vivienda">Vivienda</option>
+          <option value="entretenimiento">Entretenimiento</option>
+          <option value="salud">Salud</option>
+          <option value="otros">Otros</option>
+        </select>
+
+        <button type="submit" id="boton-guardar">
+          Agregar movimiento
+        </button>
+
+        <button
+          type="button"
+          id="boton-cancelar"
+          class="boton-cancelar"
+          hidden
+        >
+          Cancelar edición
+        </button>
+
+      </form>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="panel">
+      <h2>Gastos por categoría</h2>
+      <div id="estadisticas"></div>
+    </section>
+
+    <!-- Historial -->
+    <section class="panel">
+      <h2>Historial de movimientos</h2>
+
+      <div class="filtros">
+        <div>
+          <label for="busqueda">
+            Buscar movimiento
+          </label>
+          <input
+            type="search"
+            id="busqueda"
+            placeholder="Ej: mercado"
+          >
+        </div>
+
+        <div>
+          <label for="filtro-tipo">
+            Tipo
+          </label>
+          <select id="filtro-tipo">
+            <option value="todos">Todos</option>
+            <option value="ingreso">Ingresos</option>
+            <option value="gasto">Gastos</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filtro-categoria">
+            Categoría
+          </label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas</option>
+            <option value="alimentacion">Alimentación</option>
+            <option value="transporte">Transporte</option>
+            <option value="vivienda">Vivienda</option>
+            <option value="entretenimiento">Entretenimiento</option>
+            <option value="salud">Salud</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="contador"></p>
+
+      <ul
+        class="movimientos"
+        id="lista-movimientos"
+      ></ul>
+
+      <button type="button" id="exportar-csv">
+        Descargar movimientos en CSV
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Mi primera aplicación financiera</p>
+  </footer>
+
+</body>
+</html>
